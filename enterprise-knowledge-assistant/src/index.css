@@ -1,0 +1,219 @@
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/plus-jakarta-sans/800.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Pastel-tech dark palette */
+    --background: 248 20% 7%;
+    --foreground: 250 30% 93%;
+
+    --card: 248 18% 10%;
+    --card-foreground: 250 25% 90%;
+
+    --popover: 248 18% 10%;
+    --popover-foreground: 250 25% 90%;
+
+    /* Pastel lavender as primary */
+    --primary: 255 62% 74%;
+    --primary-foreground: 248 20% 7%;
+
+    --secondary: 255 20% 16%;
+    --secondary-foreground: 255 40% 82%;
+
+    --muted: 248 18% 13%;
+    --muted-foreground: 250 15% 55%;
+
+    /* Pastel mint as accent */
+    --accent: 162 52% 70%;
+    --accent-foreground: 248 20% 7%;
+
+    --destructive: 0 65% 65%;
+    --destructive-foreground: 250 30% 95%;
+
+    --border: 255 18% 17%;
+    --input: 255 18% 14%;
+    --ring: 255 62% 74%;
+
+    --radius: 0.875rem;
+
+    /* Custom design tokens */
+    --primary-hsl: 255 62% 74%;
+    --accent-hsl: 162 52% 70%;
+    --peach: 25 90% 78%;
+
+    --glow-primary: 0 0 35px hsl(255 62% 74% / 0.25);
+    --glow-accent: 0 0 35px hsl(162 52% 70% / 0.2);
+    --glow-card: 0 0 60px hsl(255 62% 74% / 0.06);
+    --gradient-hero: linear-gradient(135deg, hsl(248 20% 7%), hsl(255 25% 10%));
+    --gradient-primary: linear-gradient(135deg, hsl(255 62% 74%), hsl(280 60% 78%));
+    --gradient-text: linear-gradient(135deg, hsl(255 70% 80%), hsl(162 60% 72%));
+    --gradient-text-alt: linear-gradient(135deg, hsl(255 70% 82%), hsl(25 90% 78%));
+    --grid-color: hsl(255 62% 74% / 0.035);
+
+    --sidebar-background: 248 18% 8%;
+    --sidebar-foreground: 250 20% 80%;
+    --sidebar-primary: 255 62% 74%;
+    --sidebar-primary-foreground: 248 20% 7%;
+    --sidebar-accent: 255 20% 14%;
+    --sidebar-accent-foreground: 250 20% 80%;
+    --sidebar-border: 255 18% 15%;
+    --sidebar-ring: 255 62% 74%;
+  }
+
+  :root.light {
+    --background: 240 20% 97%;
+    --foreground: 248 25% 12%;
+
+    --card: 240 18% 94%;
+    --card-foreground: 248 25% 15%;
+
+    --popover: 240 18% 94%;
+    --popover-foreground: 248 25% 15%;
+
+    --primary: 255 55% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 255 20% 90%;
+    --secondary-foreground: 255 30% 30%;
+
+    --muted: 240 15% 90%;
+    --muted-foreground: 248 12% 45%;
+
+    --accent: 162 45% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 255 15% 85%;
+    --input: 255 15% 88%;
+    --ring: 255 55% 58%;
+
+    --glow-primary: 0 0 25px hsl(255 55% 58% / 0.15);
+    --glow-accent: 0 0 25px hsl(162 45% 45% / 0.12);
+    --glow-card: 0 0 40px hsl(255 55% 58% / 0.04);
+    --gradient-hero: linear-gradient(135deg, hsl(240 20% 97%), hsl(255 20% 94%));
+    --gradient-primary: linear-gradient(135deg, hsl(255 55% 58%), hsl(280 50% 65%));
+    --gradient-text: linear-gradient(135deg, hsl(255 60% 50%), hsl(162 50% 38%));
+    --gradient-text-alt: linear-gradient(135deg, hsl(255 60% 52%), hsl(25 80% 55%));
+    --grid-color: hsl(255 55% 58% / 0.06);
+
+    --sidebar-background: 240 18% 95%;
+    --sidebar-foreground: 248 20% 30%;
+    --sidebar-primary: 255 55% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 255 18% 90%;
+    --sidebar-accent-foreground: 248 20% 30%;
+    --sidebar-border: 255 15% 85%;
+    --sidebar-ring: 255 55% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-alt {
+    background: var(--gradient-text-alt);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+
+  .glow-accent {
+    box-shadow: var(--glow-accent);
+  }
+
+  .card-glow {
+    box-shadow: var(--glow-card), 0 4px 30px hsl(0 0% 0% / 0.35);
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(var(--grid-color) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .glass {
+    background: hsl(255 20% 12% / 0.6);
+    backdrop-filter: blur(16px);
+    border: 1px solid hsl(255 30% 25% / 0.4);
+  }
+
+  :root.light .glass {
+    background: hsl(240 20% 98% / 0.7);
+    backdrop-filter: blur(16px);
+    border: 1px solid hsl(255 20% 80% / 0.5);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes softPulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-fade-in-up { animation: fadeInUp 0.7s ease-out forwards; }
+.animate-soft-pulse { animation: softPulse 3s ease-in-out infinite; }
+
+.animate-delay-100 { animation-delay: 0.1s; opacity: 0; }
+.animate-delay-200 { animation-delay: 0.2s; opacity: 0; }
+.animate-delay-300 { animation-delay: 0.3s; opacity: 0; }
+.animate-delay-400 { animation-delay: 0.4s; opacity: 0; }
+.animate-delay-500 { animation-delay: 0.5s; opacity: 0; }
